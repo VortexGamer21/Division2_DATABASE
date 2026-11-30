@@ -1591,6 +1591,11 @@
     letter-spacing:.14em; padding:7px 13px; border:1px solid var(--yellow-dim);
     border-radius:3px 3px 3px 0; background:rgba(255,214,10,.07); margin-bottom:18px;
   }
+  .kh-ringwrap{ display:flex; flex-direction:column; align-items:center; gap:6px; align-self:center; }
+  .kh-ringlbl{ font-size:10.5px; color:var(--text-faint); letter-spacing:.07em; text-transform:uppercase; white-space:nowrap; }
+  .kh-ring{ position:relative; width:88px; height:88px; flex:0 0 88px; align-self:center; }
+  .kh-ring svg{ width:100%; height:100%; transform:rotate(-90deg); }
+  .kh-ring .kh-lvl{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Rajdhani',sans-serif; font-size:38px; font-weight:600; color:#fff; line-height:1; }
   .kh-hero h1{ font-size:clamp(30px,5vw,48px); line-height:1.05; margin:0 0 12px; color:#fff; }
   .kh-hero h1 span{ color:var(--yellow); }
   .kh-hero p{ max-width:640px; color:var(--text-dim); font-size:13.5px; line-height:1.7; margin:0 0 24px; }
@@ -6737,7 +6742,10 @@ applyFilters();
       if(sec.type==='cnt'){sumCur+=cur;sumTot+=tot;} else {sumCur+=fin;sumTot+=sec.items.length;}
     });
     const sumPct=sumTot?sumCur/sumTot*100:0;
-    parts.push(`<div class="kh-stat total"><div class="num">${sumCur}<small> / ${sumTot}</small></div><div class="lbl">${esc(t.totalall)}</div><div class="bar"><i style="width:${sumPct}%"></i></div></div>`);
+    /* Expertise-Kreis: je 9 abgeschlossene Items +1 Level, maximal 30 */
+    const EXP_MAX=30, EXP_STEP=9, expLvl=Math.min(EXP_MAX,Math.floor(sumCur/EXP_STEP)), expRem=expLvl>=EXP_MAX?EXP_STEP:sumCur%EXP_STEP;
+    parts.push(`<div class="kh-stat total"><div class="num">${sumCur}<small> / ${sumTot}</small></div><div class="lbl">${esc(t.total)}</div><div class="bar"><i style="width:${sumPct}%"></i></div></div>`);
+    parts.push(`<div class="kh-ringwrap"><div class="kh-ring" title="Expertise-Level (je 9 abgeschlossene Items +1, max. 30)"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="#ffffff55" stroke-width="4"></circle><circle cx="100" cy="100" r="92" fill="none" stroke="#FFD60A" stroke-width="11" stroke-dasharray="${expRem/EXP_STEP*2*Math.PI*92} 1000"></circle></svg><div class="kh-lvl">${expLvl}</div></div><div class="kh-ringlbl">Expertise Level</div></div>`);
     $('khStats').innerHTML=parts.join('');
 
     /* sections */
