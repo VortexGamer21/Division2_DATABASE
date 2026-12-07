@@ -5986,7 +5986,7 @@ applyFilters();
     const lang = document.documentElement.lang === 'en' ? 'en' : 'de';
     const t = TXT[lang];
     const rows = TIERS.map(r => {
-      const [tier, slots, dmg, hp, arm, oldTier, tokens] = r;
+      const [tier, slots, dmg, hp, arm, tokens] = r;
       const bar = (v, cls) => `<div class="hb ${cls||''}" style="--p:${(v / MAXPCT).toFixed(4)}">${t.pct(v)}</div>`;
       return `<tr data-tier="${tier}">
         <td class="tier">Tier ${tier}</td>
@@ -5994,7 +5994,6 @@ applyFilters();
         <td>${bar(dmg,'dmg')}</td>
         <td>${bar(hp)}</td>
         <td>${bar(arm)}</td>
-        <td>${oldTier}</td>
         <td class="rew">${tokens}</td>
         <td>${REWARDS[tier][0]}</td>
         <td>${REWARDS[tier][1]}</td>
@@ -6042,7 +6041,6 @@ applyFilters();
                   <th><span style="display:block;height:26px"></span>Enemy<br>Damage</th>
                   <th><span style="display:block;height:26px"></span>Enemy<br>Health</th>
                   <th><span style="display:block;height:26px"></span>Enemy<br>Armor</th>
-                  <th><span style="display:block;height:26px"></span>Old<br>Tier</th>
                   <th><span style="display:block;height:26px"></span>Prototype<br>Credits</th>
                   <th><span style="display:block;height:26px"></span>Field Recon<br>Data</th>
                   <th><span style="display:block;height:26px"></span>SHD<br>Calibration</th>
